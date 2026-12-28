@@ -1,24 +1,51 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B-ICON 2026</title>
-<meta name="description" content="One Health in Action: Addressing Infectious Diseases and Emerging Health Threats">
-<meta property="og:type" content="website">
-<meta property="og:title" content="B-ICON 2026">
-<meta property="og:description" content="One Health in Action: Addressing Infectious Diseases and Emerging Health Threats">
-<meta property="og:image" content="assets/img/og-image.jpg">
-<meta name="theme-color" content="#1B0B4D">
-<link rel="icon" href="assets/img/bicon-icon.png">
-<link rel="stylesheet" href="assets/css/app.css?v=202610090915">
-<style>html,body{margin:0;background:#1B0B4D}</style>
-</head>
-<body>
-<div id="bicon-root" data-slug="home"><div class="boot"><div class="boot__inner"><img src="assets/img/bicon-icon.png" alt=""><p>B-ICON 2026</p></div></div></div>
-<noscript><p style="padding:24px;font-family:sans-serif">The 6th Bengkulu International Conference on Health (B-ICON 2026). Theme: One Health in Action: Addressing Infectious Diseases and Emerging Health Threats. 27 to 29 October 2026. Center of Research of Community Development (P3M), in cooperation with UPKSDMK, Poltekkes Kemenkes Bengkulu. Contact: biconhealth@poltekkesbengkulu.ac.id. This website needs JavaScript to display.</p></noscript>
-<script src="assets/data/site.js?v=202610090915"></script>
-<script src="assets/config.js?v=202610090915"></script>
-<script src="assets/js/app.js?v=202610090915"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate Validation | B-ICON 2026</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#2e2566;--ok:#0f7b45;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f2f9;color:#1d1b2e}
+header{background:var(--navy);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:1.15rem}header p{margin:4px 0 0;font-size:.85rem;opacity:.85}
+main{max-width:760px;margin:20px auto;padding:0 14px}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(46,37,102,.1)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:8px 14px;border-radius:999px;font-size:1rem}
+.badge.ok{background:#e3f5ec;color:var(--ok)}.badge.bad{background:#fbe9e7;color:var(--bad)}
+dl{margin:16px 0 0;display:grid;grid-template-columns:150px 1fr;gap:10px 14px}
+dt{color:#6b6880;font-size:.85rem}dd{margin:0;font-weight:600;word-break:break-word}
+img{width:100%;height:auto;border-radius:8px;border:1px solid #ddd;margin-top:18px}
+form{display:flex;gap:8px;margin-top:14px}input{flex:1;padding:11px;border:1px solid #bbb;border-radius:8px;font-size:1rem;text-transform:uppercase}
+button{padding:11px 18px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}
+.note{font-size:.78rem;color:#6b6880;margin-top:18px;line-height:1.5}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:2px}dt{margin-top:8px}}
+</style></head><body>
+<header><h1>Certificate Validation</h1><p>6th Bengkulu International Conference on Health (B-ICON 2026)</p></header>
+<main><div class="card" id="out"></div></main>
+<script src="registry.js"></script>
+<script>
+(function(){
+var out=document.getElementById('out'),R=window.BICON_REGISTRY||{};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function form(v){return '<form id="f"><input id="c" placeholder="Validation ID" value="'+esc(v||'')+'" maxlength="12" autocomplete="off"><button>Check</button></form>'}
+function show(){
+ var raw=(new URLSearchParams(location.search).get('c')||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ var h='';
+ if(!raw){h='<p>Scan the QR code on a B-ICON 2026 presenter certificate, or enter its Validation ID below.</p>'+form('');}
+ else if(Object.prototype.hasOwnProperty.call(R,raw)){
+  var d=R[raw];
+  h='<span class="badge ok">&#10003; Certificate is VALID</span><p style="margin:12px 0 0">This certificate was officially issued by the Organizing Committee of B-ICON 2026.</p><dl>'+
+  '<dt>Certificate No.</dt><dd>'+esc(d.n)+'</dd><dt>Awarded to</dt><dd>'+esc(d.name)+'</dd>'+
+  '<dt>Role</dt><dd>'+esc(d.m.replace('Presentation','Presenter'))+'</dd><dt>Paper ID</dt><dd>'+esc(d.id)+'</dd>'+
+  '<dt>Paper title</dt><dd>'+esc(d.t)+'</dd><dt>Event</dt><dd>6th Bengkulu International Conference on Health (B-ICON 2026), October 27&ndash;29, 2026</dd>'+
+  '<dt>Issued by</dt><dd>Poltekkes Kemenkes Bengkulu</dd><dt>Validation ID</dt><dd>'+esc(raw)+'</dd></dl>'+
+  '<img alt="Certificate copy" src="cert/'+raw+'.jpg"><p class="note">Compare the details above with the certificate you hold. If the name, number, or paper title differs, the certificate is not authentic.</p>';
+ } else {
+  h='<span class="badge bad">&#10007; Certificate NOT FOUND</span><p style="margin:12px 0 0">No certificate matches this Validation ID. Please check that the code was scanned or typed correctly. If the problem persists, contact the B-ICON 2026 committee.</p>'+form(raw);
+ }
+ out.innerHTML=h;
+ var f=document.getElementById('f');
+ if(f)f.onsubmit=function(e){e.preventDefault();var v=document.getElementById('c').value.trim();location.search='?c='+encodeURIComponent(v)};
+}
+show();
+})();
+</script></body></html>
